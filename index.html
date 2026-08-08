@@ -14,7 +14,6 @@
     --secondary: #8e8e93;
     --blue: #007aff;
     --separator: rgba(60, 60, 67, 0.12);
-    --shadow: 0 4px 24px rgba(0,0,0,0.06);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -42,11 +41,6 @@
     -webkit-backdrop-filter: saturate(180%) blur(20px);
     position: relative;
     z-index: 10;
-    animation: headerSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  @keyframes headerSlide {
-    from { opacity: 0; transform: translateY(-16px); }
-    to { opacity: 1; transform: translateY(0); }
   }
   .header h1 {
     font-size: 17px;
@@ -61,7 +55,6 @@
     display: flex;
     flex-direction: column;
     gap: 14px;
-    scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
   }
 
@@ -73,11 +66,6 @@
     line-height: 1.45;
     white-space: pre-wrap;
     word-break: break-word;
-    animation: bubbleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-  }
-  @keyframes bubbleIn {
-    from { opacity: 0; transform: scale(0.88) translateY(12px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
   }
 
   .msg.user {
@@ -92,8 +80,9 @@
     background: var(--card);
     color: var(--text);
     border-bottom-left-radius: 6px;
-    position: relative;
   }
+
+  .msg-text { display: block; }
 
   .msg.typing {
     align-self: flex-start;
@@ -116,28 +105,26 @@
     30% { transform: translateY(-5px); opacity: 1; }
   }
 
-  /* Boton de voz */
   .speak-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
     margin-top: 8px;
     border: none;
-    background: rgba(0,0,0,0.05);
+    background: rgba(0,0,0,0.06);
     border-radius: 50%;
     color: var(--secondary);
     cursor: pointer;
-    transition: background 0.2s, color 0.2s, transform 0.2s;
-    vertical-align: middle;
+    -webkit-user-select: none;
+    user-select: none;
   }
-  .speak-btn:active { transform: scale(0.9); }
   .speak-btn.playing {
     color: var(--blue);
-    background: rgba(0,122,255,0.12);
+    background: rgba(0,122,255,0.14);
   }
-  .speak-btn svg { width: 14px; height: 14px; }
+  .speak-btn svg { width: 15px; height: 15px; pointer-events: none; }
 
   .msg-image {
     margin-top: 10px;
@@ -145,11 +132,6 @@
     overflow: hidden;
     max-width: 100%;
     background: #e8e8ed;
-    animation: imgReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  @keyframes imgReveal {
-    from { opacity: 0; transform: scale(0.94); }
-    to { opacity: 1; transform: scale(1); }
   }
   .msg-image img {
     display: block;
@@ -181,11 +163,6 @@
     justify-content: center;
     padding: 40px 28px;
     text-align: center;
-    animation: welcomeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  @keyframes welcomeIn {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
   }
   .welcome-icon {
     width: 72px; height: 72px;
@@ -196,16 +173,8 @@
     justify-content: center;
     margin-bottom: 22px;
     box-shadow: 0 10px 30px rgba(0,122,255,0.3);
-    animation: iconFloat 4s ease-in-out infinite;
   }
-  @keyframes iconFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-7px); }
-  }
-  .welcome-icon svg {
-    width: 34px; height: 34px;
-    color: white;
-  }
+  .welcome-icon svg { width: 34px; height: 34px; color: white; }
   .welcome h2 {
     font-size: 24px;
     font-weight: 700;
@@ -234,18 +203,7 @@
     font-size: 14px;
     color: var(--text);
     cursor: pointer;
-    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
-    animation: chipIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   }
-  .suggestion:nth-child(1) { animation-delay: 0.15s; }
-  .suggestion:nth-child(2) { animation-delay: 0.22s; }
-  .suggestion:nth-child(3) { animation-delay: 0.29s; }
-  .suggestion:nth-child(4) { animation-delay: 0.36s; }
-  @keyframes chipIn {
-    from { opacity: 0; transform: scale(0.85); }
-    to { opacity: 1; transform: scale(1); }
-  }
-  .suggestion:active { transform: scale(0.94); background: #e8e8ed; }
 
   .input-bar {
     flex-shrink: 0;
@@ -258,11 +216,6 @@
     display: flex;
     gap: 10px;
     align-items: flex-end;
-    animation: barSlide 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
-  }
-  @keyframes barSlide {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
   }
   .input-wrap {
     flex: 1;
@@ -271,10 +224,6 @@
     padding: 4px 4px 4px 16px;
     display: flex;
     align-items: flex-end;
-    transition: box-shadow 0.25s;
-  }
-  .input-wrap:focus-within {
-    box-shadow: 0 0 0 3px rgba(0,122,255,0.18);
   }
   #userInput {
     flex: 1;
@@ -302,15 +251,11 @@
     cursor: pointer;
     flex-shrink: 0;
     margin: 2px;
-    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s, background 0.2s;
-    box-shadow: 0 2px 10px rgba(0,122,255,0.3);
   }
   .send-btn:disabled {
     background: #d1d1d6;
-    box-shadow: none;
     opacity: 0.7;
   }
-  .send-btn:active:not(:disabled) { transform: scale(0.88); }
   .send-btn svg { width: 18px; height: 18px; }
 
   .boot-overlay {
@@ -338,34 +283,18 @@
     align-items: center;
     justify-content: center;
     margin-bottom: 28px;
-    animation: logoPulse 2s ease-in-out infinite;
-  }
-  @keyframes logoPulse {
-    0%, 100% { transform: scale(1); box-shadow: 0 8px 28px rgba(0,122,255,0.3); }
-    50% { transform: scale(1.04); box-shadow: 0 12px 36px rgba(0,122,255,0.4); }
   }
   .boot-logo svg { width: 30px; height: 30px; color: white; }
-  .boot-title {
-    font-size: 20px;
-    font-weight: 600;
-    margin-bottom: 8px;
-  }
-  .boot-sub {
-    font-size: 14px;
-    color: var(--secondary);
-    margin-bottom: 28px;
-    text-align: center;
-  }
+  .boot-title { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+  .boot-sub { font-size: 14px; color: var(--secondary); margin-bottom: 28px; text-align: center; }
   .boot-bar {
-    width: 180px;
-    height: 4px;
+    width: 180px; height: 4px;
     background: #e5e5ea;
     border-radius: 2px;
     overflow: hidden;
   }
   .boot-fill {
-    height: 100%;
-    width: 0%;
+    height: 100%; width: 0%;
     background: linear-gradient(90deg, #007aff, #5ac8fa);
     border-radius: 2px;
     transition: width 0.3s ease;
@@ -428,12 +357,14 @@
 <script type="module">
   import { CreateMLCEngine } from "https://esm.run/@mlc-ai/web-llm";
 
-  const MODEL_ID = "Llama-3.2-1B-Instruct-q4f32_1-MLC";
+  // q4f16 usa menos memoria en iPhone (mas estable)
+  const MODEL_ID = "Llama-3.2-1B-Instruct-q4f16_1-MLC";
   let engine = null;
   let ready = false;
   let generating = false;
-  const history = [];
-  let currentUtterance = null;
+  let history = [];
+  let speaking = false;
+  let activeSpeakBtn = null;
 
   const messagesEl = document.getElementById("messages");
   const welcomeEl = document.getElementById("welcome");
@@ -443,32 +374,67 @@
   const bootFill = document.getElementById("bootFill");
   const bootSub = document.getElementById("bootSub");
 
-  const SPEAK_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
-  const STOP_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>`;
+  const ICON_SPEAK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>';
+  const ICON_STOP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="1"></rect></svg>';
 
-  function addMsg(role, text) {
+  function safe(fn) {
+    try { return fn(); } catch (e) { console.warn(e); return null; }
+  }
+
+  function hideWelcome() {
+    try {
+      if (welcomeEl && welcomeEl.parentNode) welcomeEl.remove();
+    } catch (e) {}
+  }
+
+  function scrollBottom() {
+    try {
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    } catch (e) {}
+  }
+
+  function addUserMsg(text) {
     hideWelcome();
     const div = document.createElement("div");
-    div.className = `msg ${role}`;
+    div.className = "msg user";
     div.textContent = text;
-
-    if (role === "assistant" && text && text.trim()) {
-      const btn = document.createElement("button");
-      btn.className = "speak-btn";
-      btn.type = "button";
-      btn.title = "Escuchar";
-      btn.innerHTML = SPEAK_ICON;
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        toggleSpeak(text, btn);
-      });
-      div.appendChild(document.createElement("br"));
-      div.appendChild(btn);
-    }
-
     messagesEl.appendChild(div);
     scrollBottom();
     return div;
+  }
+
+  function addAssistantShell() {
+    hideWelcome();
+    const div = document.createElement("div");
+    div.className = "msg assistant";
+    const textEl = document.createElement("div");
+    textEl.className = "msg-text";
+    div.appendChild(textEl);
+    messagesEl.appendChild(div);
+    scrollBottom();
+    return { div, textEl };
+  }
+
+  function attachSpeakButton(container, text) {
+    if (!text || !window.speechSynthesis) return;
+    try {
+      const old = container.querySelector(".speak-btn");
+      if (old) old.remove();
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "speak-btn";
+      btn.setAttribute("aria-label", "Escuchar");
+      btn.innerHTML = ICON_SPEAK;
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        onSpeakClick(text, btn);
+      }, { passive: false });
+      container.appendChild(btn);
+    } catch (e) {
+      console.warn("speak btn", e);
+    }
   }
 
   function addTyping() {
@@ -481,85 +447,84 @@
     return div;
   }
 
-  function hideWelcome() {
-    if (welcomeEl && welcomeEl.parentNode) {
-      welcomeEl.style.transition = "opacity 0.3s, transform 0.3s";
-      welcomeEl.style.opacity = "0";
-      welcomeEl.style.transform = "translateY(-10px)";
-      setTimeout(() => welcomeEl.remove(), 300);
+  // ===== VOZ (estable en iOS) =====
+  function stopSpeak() {
+    speaking = false;
+    try {
+      if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+    } catch (e) {}
+    if (activeSpeakBtn) {
+      try {
+        activeSpeakBtn.classList.remove("playing");
+        activeSpeakBtn.innerHTML = ICON_SPEAK;
+      } catch (e) {}
+      activeSpeakBtn = null;
     }
   }
 
-  function scrollBottom() {
-    requestAnimationFrame(() => {
-      messagesEl.scrollTop = messagesEl.scrollHeight;
-    });
-  }
-
-  function haptic() {
-    if (navigator.vibrate) navigator.vibrate(8);
-  }
-
-  // ===== Voz (Web Speech API) =====
-  function stopSpeaking() {
-    if (window.speechSynthesis) {
-      window.speechSynthesis.cancel();
+  function pickSpanishVoice() {
+    try {
+      const voices = window.speechSynthesis.getVoices() || [];
+      return voices.find(v => v.lang && v.lang.toLowerCase().startsWith("es")) || null;
+    } catch (e) {
+      return null;
     }
-    currentUtterance = null;
-    document.querySelectorAll(".speak-btn.playing").forEach(b => {
-      b.classList.remove("playing");
-      b.innerHTML = SPEAK_ICON;
-      b.title = "Escuchar";
-    });
   }
 
-  function toggleSpeak(text, btn) {
-    if (!window.speechSynthesis) return;
+  function onSpeakClick(text, btn) {
+    if (!window.speechSynthesis || !text) return;
 
-    if (btn.classList.contains("playing")) {
-      stopSpeaking();
+    // Si ya esta sonando este boton -> parar
+    if (speaking && activeSpeakBtn === btn) {
+      stopSpeak();
       return;
     }
 
-    stopSpeaking();
+    stopSpeak();
 
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "es-ES";
-    u.rate = 1.0;
-    u.pitch = 1.0;
+    // iOS a veces necesita un tick despues de cancel
+    setTimeout(() => {
+      try {
+        const u = new SpeechSynthesisUtterance(String(text).slice(0, 3000));
+        u.lang = "es-ES";
+        u.rate = 1;
+        u.pitch = 1;
+        const voice = pickSpanishVoice();
+        if (voice) u.voice = voice;
 
-    const voices = window.speechSynthesis.getVoices();
-    const es = voices.find(v => v.lang.startsWith("es"));
-    if (es) u.voice = es;
+        u.onend = () => stopSpeak();
+        u.onerror = () => stopSpeak();
 
-    u.onend = () => {
-      btn.classList.remove("playing");
-      btn.innerHTML = SPEAK_ICON;
-      btn.title = "Escuchar";
-      currentUtterance = null;
-    };
-    u.onerror = () => {
-      btn.classList.remove("playing");
-      btn.innerHTML = SPEAK_ICON;
-      btn.title = "Escuchar";
-      currentUtterance = null;
-    };
+        speaking = true;
+        activeSpeakBtn = btn;
+        btn.classList.add("playing");
+        btn.innerHTML = ICON_STOP;
 
-    currentUtterance = u;
-    btn.classList.add("playing");
-    btn.innerHTML = STOP_ICON;
-    btn.title = "Detener";
-    window.speechSynthesis.speak(u);
+        // Truco iOS: resume por si se queda pausado
+        try { window.speechSynthesis.resume(); } catch (e) {}
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        console.warn("TTS error", e);
+        stopSpeak();
+      }
+    }, 60);
   }
 
-  if (window.speechSynthesis) {
-    window.speechSynthesis.getVoices();
-    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-  }
+  // Precargar voces sin forzar
+  try {
+    if (window.speechSynthesis) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = function () {
+        try { window.speechSynthesis.getVoices(); } catch (e) {}
+      };
+    }
+  } catch (e) {}
 
-  // ===== Imagenes (corregido con fallbacks) =====
+  // ===== IMAGENES =====
   function wantsImage(text) {
-    const t = text.toLowerCase();
+    const t = (text || "").toLowerCase();
     return /crea(r|me)? (una )?imagen|genera(r|me)? (una )?imagen|dibuja|ilustra|haz(me)? (una )?imagen|create (an? )?image|generate (an? )?image|draw /.test(t)
       || /imagen de |picture of |photo of /.test(t);
   }
@@ -576,10 +541,9 @@
     const q = encodeURIComponent(prompt);
     const seed = Date.now() % 999999;
     return [
-      `https://image.pollinations.ai/prompt/${q}?width=768&height=768&nologo=true&model=flux&seed=${seed}`,
-      `https://image.pollinations.ai/prompt/${q}?width=768&height=768&nologo=true&seed=${seed}`,
-      `https://gen.pollinations.ai/image/${q}?width=768&height=768&seed=${seed}`,
-      `https://pollinations.ai/p/${q}`
+      "https://image.pollinations.ai/prompt/" + q + "?width=768&height=768&nologo=true&model=flux&seed=" + seed,
+      "https://image.pollinations.ai/prompt/" + q + "?width=768&height=768&nologo=true&seed=" + seed,
+      "https://gen.pollinations.ai/image/" + q + "?width=768&height=768&seed=" + seed
     ];
   }
 
@@ -596,7 +560,7 @@
         const timer = setTimeout(() => {
           img.onload = img.onerror = null;
           tryNext();
-        }, 22000);
+        }, 20000);
         img.onload = () => {
           clearTimeout(timer);
           resolve(img);
@@ -622,7 +586,6 @@
     label.style.fontSize = "13px";
     label.style.color = "var(--secondary)";
     label.style.marginBottom = "8px";
-    label.style.padding = "0 6px";
     label.textContent = "Generando imagen...";
     wrap.appendChild(label);
 
@@ -640,41 +603,35 @@
       imgBox.appendChild(img);
       label.textContent = prompt.length > 60 ? prompt.slice(0, 57) + "..." : prompt;
       scrollBottom();
-      haptic();
     } catch (e) {
       imgBox.classList.remove("loading");
       imgBox.style.height = "auto";
-      imgBox.style.padding = "20px";
-      imgBox.style.color = "var(--secondary)";
+      imgBox.style.padding = "16px";
       imgBox.style.fontSize = "14px";
+      imgBox.style.color = "var(--secondary)";
       imgBox.textContent = "No se pudo generar la imagen. Intenta de nuevo.";
       label.textContent = "";
     }
   }
 
   function needsSearch(text) {
-    const t = text.toLowerCase();
+    const t = (text || "").toLowerCase();
     return /busca|buscar|que es |qué es |quien es |quién es |precio|noticias|hoy |actual|receta|como se |cómo se |wikipedia|define |datos sobre|en internet/.test(t);
   }
 
   async function fetchContext(query) {
     const bits = [];
     try {
-      const url = `https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&utf8=&format=json&origin=*&srlimit=2`;
+      const url = "https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=" + encodeURIComponent(query) + "&utf8=&format=json&origin=*&srlimit=2";
       const res = await fetch(url);
       const data = await res.json();
-      if (data.query?.search?.length) {
+      if (data.query && data.query.search) {
         data.query.search.forEach(s => {
-          bits.push(`${s.title}: ${s.snippet.replace(/<[^>]+>/g, "")}`);
+          bits.push(s.title + ": " + String(s.snippet || "").replace(/<[^>]+>/g, ""));
         });
       }
     } catch (e) {}
-    try {
-      const res = await fetch(`https://api.duckduckgo.com/?q=${encodeURIComponent(query)}&format=json&no_redirect=1&no_html=1&skip_disambig=1`);
-      const data = await res.json();
-      if (data.AbstractText) bits.unshift(data.AbstractText);
-    } catch (e) {}
-    return bits.slice(0, 3).join("\n");
+    return bits.slice(0, 2).join("\n");
   }
 
   async function init() {
@@ -683,49 +640,67 @@
         initProgressCallback: (r) => {
           const pct = Math.round((r.progress || 0) * 100);
           bootFill.style.width = pct + "%";
-          bootSub.textContent = r.text || `Cargando... ${pct}%`;
+          bootSub.textContent = r.text || ("Cargando... " + pct + "%");
         }
       });
       ready = true;
       boot.classList.add("hide");
       userInput.disabled = false;
       sendBtn.disabled = true;
-      userInput.focus();
+      setTimeout(() => { try { userInput.focus(); } catch (e) {} }, 300);
     } catch (err) {
       console.error(err);
-      bootSub.textContent = "No se pudo iniciar. Usa Chrome o Edge con WebGPU.";
-      bootFill.style.width = "0%";
+      // Fallback al otro quant si falla
+      try {
+        bootSub.textContent = "Reintentando...";
+        engine = await CreateMLCEngine("Llama-3.2-1B-Instruct-q4f32_1-MLC", {
+          initProgressCallback: (r) => {
+            const pct = Math.round((r.progress || 0) * 100);
+            bootFill.style.width = pct + "%";
+            bootSub.textContent = r.text || ("Cargando... " + pct + "%");
+          }
+        });
+        ready = true;
+        boot.classList.add("hide");
+        userInput.disabled = false;
+        sendBtn.disabled = true;
+      } catch (err2) {
+        console.error(err2);
+        bootSub.textContent = "No se pudo iniciar. Prueba Safari actualizado o cierra otras apps.";
+        bootFill.style.width = "0%";
+      }
     }
   }
 
-  function systemPrompt(extra = "") {
-    let p = `Eres un asistente inteligente, amable y conciso. Responde siempre en espanol.
-Puedes ayudar con preguntas, ideas, explicaciones y analisis.
-Si el usuario pide una imagen, di que la estas creando (el sistema la mostrara automaticamente).
-Se natural y util. No menciones modelos, APIs, busquedas ni infraestructura tecnica.`;
-    if (extra) p += `\n\nInformacion de referencia para esta pregunta:\n${extra}\nUsa esta informacion si es relevante.`;
+  function systemPrompt(extra) {
+    let p = "Eres un asistente inteligente, amable y conciso. Responde siempre en espanol. Se natural y util. No menciones modelos, APIs ni infraestructura tecnica.";
+    if (extra) p += "\n\nInformacion de referencia:\n" + extra;
     return p;
   }
 
   async function send() {
-    const text = userInput.value.trim();
+    const text = (userInput.value || "").trim();
     if (!text || !ready || generating) return;
 
-    stopSpeaking();
-    addMsg("user", text);
+    stopSpeak();
+    generating = true;
+    sendBtn.disabled = true;
+
+    addUserMsg(text);
     userInput.value = "";
     userInput.style.height = "auto";
-    sendBtn.disabled = true;
-    generating = true;
-    haptic();
 
+    // Imagen
     if (wantsImage(text)) {
       const prompt = extractImagePrompt(text);
-      addMsg("assistant", "Aqui tienes la imagen:");
+      const shell = addAssistantShell();
+      shell.textEl.textContent = "Aqui tienes la imagen:";
       await addImageMessage(prompt);
       history.push({ role: "user", content: text });
       history.push({ role: "assistant", content: "He generado la imagen solicitada." });
+      if (history.length > 20) history = history.slice(-20);
       generating = false;
+      sendBtn.disabled = !(userInput.value || "").trim();
       return;
     }
 
@@ -738,7 +713,7 @@ Se natural y util. No menciones modelos, APIs, busquedas ni infraestructura tecn
     try {
       const msgs = [
         { role: "system", content: systemPrompt(extra) },
-        ...history.slice(-12),
+        ...history.slice(-10),
         { role: "user", content: text }
       ];
 
@@ -746,68 +721,69 @@ Se natural y util. No menciones modelos, APIs, busquedas ni infraestructura tecn
         messages: msgs,
         stream: true,
         temperature: 0.7,
-        max_tokens: 500
+        max_tokens: 350
       });
 
       typing.remove();
-      const bubble = addMsg("assistant", "");
-      // quitar el boton vacio temporalmente hasta tener texto
-      const speakBtn = bubble.querySelector(".speak-btn");
-      if (speakBtn) speakBtn.remove();
-
+      const shell = addAssistantShell();
       let full = "";
-      for await (const chunk of stream) {
-        const delta = chunk.choices[0]?.delta?.content || "";
-        full += delta;
-        bubble.textContent = full;
-        scrollBottom();
-      }
-      if (!full.trim()) full = "No pude generar una respuesta. Intenta de nuevo.";
-      bubble.textContent = full;
 
-      const btn = document.createElement("button");
-      btn.className = "speak-btn";
-      btn.type = "button";
-      btn.title = "Escuchar";
-      btn.innerHTML = SPEAK_ICON;
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        toggleSpeak(full, btn);
-      });
-      bubble.appendChild(document.createElement("br"));
-      bubble.appendChild(btn);
+      for await (const chunk of stream) {
+        try {
+          const delta = (chunk.choices && chunk.choices[0] && chunk.choices[0].delta && chunk.choices[0].delta.content) || "";
+          if (delta) {
+            full += delta;
+            shell.textEl.textContent = full;
+            scrollBottom();
+          }
+        } catch (e) {}
+      }
+
+      if (!full.trim()) {
+        full = "No pude generar una respuesta. Intenta de nuevo.";
+        shell.textEl.textContent = full;
+      }
+
+      attachSpeakButton(shell.div, full);
 
       history.push({ role: "user", content: text });
       history.push({ role: "assistant", content: full });
+      if (history.length > 20) history = history.slice(-20);
     } catch (err) {
-      typing.remove();
-      addMsg("assistant", "Algo salio mal. Intenta de nuevo en un momento.");
       console.error(err);
+      try { typing.remove(); } catch (e) {}
+      const shell = addAssistantShell();
+      shell.textEl.textContent = "Algo salio mal. Escribe de nuevo en un momento.";
     }
 
     generating = false;
-    sendBtn.disabled = !userInput.value.trim();
+    sendBtn.disabled = !(userInput.value || "").trim();
   }
 
-  sendBtn.addEventListener("click", send);
+  sendBtn.addEventListener("click", () => { send(); });
   userInput.addEventListener("input", () => {
-    sendBtn.disabled = !userInput.value.trim() || !ready || generating;
+    sendBtn.disabled = !(userInput.value || "").trim() || !ready || generating;
     userInput.style.height = "auto";
     userInput.style.height = Math.min(userInput.scrollHeight, 120) + "px";
   });
   userInput.addEventListener("keydown", (e) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
-      if (userInput.value.trim() && ready && !generating) send();
+      if ((userInput.value || "").trim() && ready && !generating) send();
     }
   });
 
   document.querySelectorAll(".suggestion").forEach(btn => {
     btn.addEventListener("click", () => {
       if (!ready || generating) return;
-      userInput.value = btn.dataset.q;
+      userInput.value = btn.getAttribute("data-q") || "";
       send();
     });
+  });
+
+  // Si la pagina se oculta, parar voz (evita crashes en iOS)
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopSpeak();
   });
 
   init();
